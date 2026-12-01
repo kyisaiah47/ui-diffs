@@ -4,6 +4,8 @@
 
 *The page gives each changed element a marker and a note. The page gives each change a caption that states why the after state is better.*
 
+<img src="../assets/rule-2.png" width="100%" alt="The image has three panels. In panel 1, a hand searches a two-column board with a magnifying glass, and a red X marks it. In panel 2, the robot pins round markers beside the green screen, each with a short line to an outlined block. In panel 3, the board has three markers linked to outlined blocks, a stack of note cards sits below it, and a hand gives a thumbs-up.">
+
 Two screenshots side by side do not identify the difference. A one-pixel padding change, a recoloured badge or a moved link can be hard to see. The annotations identify each change.
 
 ## The spec requires them

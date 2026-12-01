@@ -7,6 +7,8 @@ description: Make an annotated before/after review page for UI changes - two col
 
 A code diff shows the human what changed in the code. A UI diff shows what changed on the screen. After any change a person can see, make one HTML page that puts BEFORE and AFTER side by side, marks every changed element with a number, says what changed and why it is better, and open it for the human. Do this without being asked.
 
+`<ui-diffs>` below is the folder that holds `uid/shoot.mjs` and `uid/guard.py`: the plugin root, the clone (for example `~/.ui-diffs`), or this skill's own folder when a `uid/` link sits next to this file.
+
 The `ui-diffs` Stop hook (`uid/guard.py check`) blocks the end of a session that changed UI files until a page covers them with their current content and the page has been opened.
 
 ## Make the page

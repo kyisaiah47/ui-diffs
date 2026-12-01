@@ -4,6 +4,8 @@
 
 *A Stop hook blocks the end of a session when the session changed UI files but has no current page. The hook provides an escape hatch that the agent must state aloud.*
 
+<img src="../assets/rule-4.png" width="100%" alt="The image has three panels. In panel 1, the robot walks toward an open door past a green screen, and a red X stops it. In panel 2, the robot hands a blank note card to a hand reaching in. In panel 3, the hand holds the note card while the robot walks out through the door.">
+
 The model weighs an instruction to always make the page as context, and a long task can take priority. A Stop hook runs outside the model when the session tries to end and reads the session's actions.
 
 ## What counts as a UI change

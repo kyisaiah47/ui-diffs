@@ -35,6 +35,8 @@ A prompt line that says "always show before and after" does not hold. The model 
 
 ## How it works
 
+<img src="assets/how-it-works.png" width="100%" alt="The image has three panels. In panel 1, the robot finishes a green screen and walks toward an open door, and a red X stops it. In panel 2, the robot shows a two-column board, a grey screen on the left and the green screen on the right, to a grey hand reaching in. In panel 3, the hand gives a thumbs-up beside the board and the robot walks out through the door.">
+
 The skill tells the agent how to make the page. A script captures both versions and builds the page. A Stop hook ensures that the process happens.
 
 1. The agent lists the visible changes and writes a short spec. The spec names the route, gives a caption that states what changed and why, names a selector and note for each changed element, and lists the files behind the change.
@@ -87,6 +89,14 @@ Tell it which browser to capture and how to open a page:
   "browser": { "cdp": "http://127.0.0.1:9222" },  // or { "executablePath": "/path/to/chrome" }
   "open": "open -a Firefox"                         // any command that takes a file path
 }
+```
+
+The opener has no built-in default. Set `open` in the config, or `UI_DIFFS_OPEN` in the environment, to the command that opens a file in your browser:
+
+```sh
+export UI_DIFFS_OPEN="open -a Safari"           # macOS
+export UI_DIFFS_OPEN="firefox --new-tab"        # Linux
+export UI_DIFFS_OPEN="cmd.exe /c start firefox" # Windows (Git Bash or WSL)
 ```
 
 A spec for one change:
@@ -147,6 +157,7 @@ This guards against an agent forgetting to show its work, not against an agent f
 
 - Ownership comes from the transcript. A UI file written by a build step or generator that the hook cannot see in a tool call is not counted.
 - Coverage comes from the file list in the spec. A spec that lists a file but captures the wrong page passes the hook. The identical-pair and missing-marker checks catch the common cases.
+- The action set reaches a state only through keyboard input and pointer position: `focus`, `activate` (focus, then Enter), `type`, `hover`, `press`, `wait`, `scroll` and `eval`. The action set has no click action, so a control that responds only to a mouse click cannot be reached yet.
 - `max_blocks` (default 3) lets the stop proceed after that many blocks and prints what remains. Set it to 0 to block until the issue is resolved.
 
 ## Testing

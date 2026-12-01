@@ -4,6 +4,8 @@
 
 *The script captures the before state from the base revision and the after state from the working tree with the same viewport, route, state and scroll, then places them side by side.*
 
+<img src="../assets/rule-1.png" width="100%" alt="The image has three panels. In panel 1, a tall grey screen and a short tilted green screen stand at different sizes, and a red X marks them. In panel 2, the robot lifts the green screen level with the grey one. In panel 3, one wide board holds the grey screen and the green screen side by side at the same size, and the robot stands beside it.">
+
 The page is useful only when the two columns differ in one way: the change. All other conditions must match so the reader compares the same screen, state and size.
 
 ## Before is the base revision

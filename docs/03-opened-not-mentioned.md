@@ -4,6 +4,8 @@
 
 *The script opens the page for the human. A path in chat does not count.*
 
+<img src="../assets/rule-3.png" width="100%" alt="The image has three panels. In panel 1, the robot pushes the two-column board into a filing drawer, and a red X marks it. In panel 2, the robot carries the board toward a hand reaching in. In panel 3, the hand holds the board up and the robot waves.">
+
 A review page that remains in a folder until someone finds its path is not available for review. The script opens the page as part of the capture process.
 
 ## The script opens it

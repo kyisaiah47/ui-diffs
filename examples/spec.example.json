@@ -1,0 +1,39 @@
+{
+  "title": "Search page: one-line search and open-now badges",
+  "summary": "Two visible changes on /search.",
+  "before": { "rev": "HEAD", "start": "npm run dev -- --port {port}" },
+  "after": { "start": "npm run dev -- --port {port}" },
+  "block": ["posthog\\.com", "googletagmanager\\.com"],
+  "changes": [
+    {
+      "title": "Search is one pill with a primary button",
+      "route": "/search",
+      "caption": "Three stacked fields read as a form to fill in; one pill with a coloured button reads as a search and takes a third of the height.",
+      "files": ["src/components/Search.tsx", "src/styles/search.css"],
+      "marks": [
+        { "selector": "form.search", "note": "Fields share one rounded bar; on phones the query takes the first row." },
+        { "selector": "form.search button[type=submit]", "note": "Primary colour instead of grey, so the action is obvious." }
+      ]
+    },
+    {
+      "title": "Open-now badge on result cards",
+      "route": "/search?q=clinic",
+      "caption": "Opening hours were grey body text; a badge makes open places scannable at a glance.",
+      "files": ["src/components/ResultCard.tsx"],
+      "full": true,
+      "marks": [ { "selector": ".result-card .open-now", "note": "New badge on places that are open now." } ]
+    },
+    {
+      "title": "Filters open in a sheet on phones",
+      "route": "/search?q=clinic",
+      "viewports": ["phone"],
+      "caption": "The filter column pushed results below the first screen on phones; a sheet keeps results first and filters one tap away.",
+      "files": ["src/components/Filters.tsx", "src/styles/filters.css"],
+      "actions": [ { "type": "activate", "selector": "button.filters-toggle" }, { "type": "wait", "selector": ".filters-sheet" } ],
+      "marks": [
+        { "selector": ".filters-sheet", "note": "Filters slide up over the results instead of sitting above them." },
+        { "selector": ".filters-column", "side": "before", "note": "The old column that pushed results down." }
+      ]
+    }
+  ]
+}

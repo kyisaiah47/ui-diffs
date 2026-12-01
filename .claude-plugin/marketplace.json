@@ -1,0 +1,8 @@
+{
+  "name": "ui-diffs",
+  "description": "UI diffs for coding agents.",
+  "owner": { "name": "Isaiah Kim" },
+  "plugins": [
+    { "name": "ui-diffs", "source": "./", "description": "annotated before and after visual changes", "version": "0.1.0" }
+  ]
+}

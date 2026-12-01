@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ui-diffs",
+  "version": "0.1.0",
+  "description": "annotated before and after visual changes",
+  "author": { "name": "Isaiah Kim", "url": "https://github.com/kyisaiah47" },
+  "license": "LicenseRef-Isaiah-Kim-Skills",
+  "keywords": ["skills", "codex", "claude-code", "hooks", "ui", "review", "screenshots"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UI Diffs",
+        "shortDescription": "annotated before and after visual changes",
+        "longDescription": "A skill and a Stop hook. The skill captures UI changes before and after at desktop and phone size, marks every changed element, and writes one HTML review page that it opens for the human. The hook blocks the end of a session that changed UI files until a current page covers them, with a recorded escape hatch the agent must state. Supports Codex and Claude Code.",
+        "developerName": "Isaiah Kim",
+        "category": "Productivity",
+        "defaultPrompt": ["Make a before/after page of the UI changes in this session and open it."]
+      },
+      "publication": { "release_notes": "First release: capture script, review page, Stop hook, skip command, tests." }
+    }
+  }
+}

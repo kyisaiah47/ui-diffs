@@ -1,0 +1,11 @@
+{
+  "description": "UI diffs: record when the session starts, and block the stop while UI files this session changed have no current, opened before/after page.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/uid/guard.py\" start", "timeout": 10 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/uid/guard.py\" check", "timeout": 60 } ] }
+    ]
+  }
+}

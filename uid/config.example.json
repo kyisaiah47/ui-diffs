@@ -1,0 +1,12 @@
+{
+  "browser": { "cdp": "http://127.0.0.1:9222", "proxyLocal": false },
+  "open": "",
+  "block": ["posthog\\.com", "googletagmanager\\.com", "google-analytics\\.com", "connect\\.facebook\\.net"],
+  "ui_globs": ["*.tsx", "*.jsx", "*.vue", "*.svelte", "*.astro", "*.css", "*.scss", "*.sass", "*.less", "*.styl", "*.html", "*.htm", "*.erb", "*.hbs", "*.njk", "*.liquid", "*.twig", "*.blade.php", "tailwind.config.*"],
+  "exclude_globs": ["*/node_modules/*", "*/dist/*", "*/build/*", "*/.next/*", "*/coverage/*", "*/vendor/*", "*/ui-diffs/*", "*.test.*", "*.spec.*", "*.stories.*", "*/__tests__/*", "*/tests/*", "*/test/*", "*/fixtures/*"],
+  "roots": [],
+  "max_blocks": 3,
+  "slack_seconds": 120,
+  "skip_ttl_minutes": 240,
+  "require_open": true
+}

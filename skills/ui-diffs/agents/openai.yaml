@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Diffs"
+  short_description: "annotated before and after visual changes"
+  default_prompt: "Make a before/after page of the UI changes in this session and open it."

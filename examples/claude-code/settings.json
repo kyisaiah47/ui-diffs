@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python3 ~/.ui-diffs/uid/guard.py start", "timeout": 10 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 ~/.ui-diffs/uid/guard.py check", "timeout": 60 } ] }
+    ]
+  }
+}

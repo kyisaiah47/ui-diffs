@@ -1,0 +1,12 @@
+{
+  "name": "ui-diffs-marketplace",
+  "interface": { "displayName": "UI Diffs" },
+  "plugins": [
+    {
+      "name": "ui-diffs",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

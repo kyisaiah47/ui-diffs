@@ -1,0 +1,11 @@
+{
+  "name": "ui-diffs",
+  "displayName": "UI Diffs",
+  "version": "0.1.0",
+  "description": "annotated before and after visual changes",
+  "author": { "name": "Isaiah Kim", "url": "https://github.com/kyisaiah47" },
+  "license": "LicenseRef-Isaiah-Kim-Skills",
+  "keywords": ["hooks", "ui", "review", "claude-code", "codex", "stop-hook"],
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills/"
+}

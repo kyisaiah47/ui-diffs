@@ -41,7 +41,7 @@ The skill tells the agent how to make the page. A script captures both versions 
 
 1. The agent lists the visible changes and writes a short spec. The spec names the route, gives a caption that states what changed and why, names a selector and note for each changed element, and lists the files behind the change.
 2. `shoot.mjs` serves BEFORE from a throwaway git worktree of the base revision or a running baseline URL. It serves AFTER from the working tree. It captures each change at desktop 1440x900 and phone 390x844 in any Chromium you point it at.
-3. It writes one self-contained HTML file. Each change gets two columns, numbered markers in the gutter, an outline on each changed element and notes. The script opens the page with your configured opener.
+3. It writes one self-contained HTML file. Each change gets a card with the before and after side by side. Numbered markers appear in the gutter. Each changed element has a red outline in before and a green outline in after. Each card has a list of notes. Clicking a marker or a note opens a bubble beside the frame. The bubble states what changed and why. The script opens the page with your configured opener.
 4. When the session tries to end, `guard.py check` reads the transcript for UI files the session wrote. It blocks the stop until a page lists each file with its current content hash and the page has been opened.
 
 ```mermaid

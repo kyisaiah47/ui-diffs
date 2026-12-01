@@ -54,7 +54,7 @@ After any further edit to those files, run the spec again. The hook treats a pag
 - Two columns, before on the left and after on the right. Both use the same viewport, route, state and scroll position.
 - Desktop and phone. A change that only matters at one size can say so with `viewports`.
 - Each frame is the first screen, scrolled to the change and zoomed to the changed region on desktop. Never a 9000px strip. The full page goes behind a link.
-- Markers sit in the gutter, and each changed element gets an outline. Nothing is painted across the text under review.
+- Markers sit in the gutter, and each changed element gets an outline (red in before, green in after). Nothing is painted across the text under review. Clicking a marker or a note opens a bubble beside the frame with the note and the caption.
 - Every number on a frame has a note, and every note has a number on a frame.
 - The page is opened for the human. A file path in chat is not a review.
 

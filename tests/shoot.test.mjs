@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildPage } from '../uid/page.mjs';
+import { buildPage, BUBBLE_JS } from '../uid/page.mjs';
 import { run, validate, openCommand, isLocal, defaultOut } from '../uid/shoot.mjs';
 
 function fakeDriver(log = []) {
@@ -154,17 +154,6 @@ test('default output path is dated and slugged inside the repo', () => {
   assert.match(p, /^\/r\/ui-diffs\/\d{4}-\d{2}-\d{2}-search-bar-state-picker\/index\.html$/);
 });
 
-test('page: markers sit in the gutter with an outline, off-frame markers are marked, text is escaped', () => {
-  const frame = (marks) => ({ src: 'data:image/png;base64,AA', width: 1000, height: 500, marks });
-  const html = buildPage({ title: 'T <script>', changes: [{ title: 'C', caption: 'why', notes: [{ n: 1, note: 'a' }, { n: 2, note: 'b' }],
-    frames: [{ viewport: 'desktop', width: 1000, height: 500, before: frame([{ n: 1, box: null }]), after: frame([{ n: 1, box: { x: 100, y: 50, w: 200, h: 20 } }, { n: 2, box: { x: 0, y: 900, w: 10, h: 10 } }]) }] }] });
-  assert.match(html, /T &lt;script&gt;/);
-  assert.match(html, /class="box" style="left:10\.00%;top:10\.00%;width:20\.00%;height:4\.00%"/);
-  assert.match(html, /class="lead" style="top:12\.00%"/);
-  assert.match(html, /class="mark off"[^>]*title="Marker 2 is below this frame"/);
-  assert.match(html, /\.sides\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'two columns');
-});
-
 test('page: house rules (no body-text width caps, no one-side borders)', () => {
   const html = buildPage({ changes: [] });
   const css = html.replace(/@media\s*\([^)]*\)/g, '');
@@ -172,12 +161,6 @@ test('page: house rules (no body-text width caps, no one-side borders)', () => {
   assert.deepEqual(capped, [], 'no max-width on text');
   const sides = [...css.matchAll(/border-(?:left|right|top|bottom)\s*:([^;}]*)/g)].map((m) => m[1].trim());
   assert.ok(sides.every((v) => v === '1px solid var(--line)'), `only 1px hairline dividers on one side: ${sides}`);
-});
-
-test('page: a "new" change shows an empty before column', () => {
-  const html = buildPage({ changes: [{ title: 'New panel', frames: [{ viewport: 'phone', width: 390, height: 844, before: null, after: { src: 'data:image/png;base64,AA', width: 390, height: 844, marks: [] } }] }] });
-  assert.match(html, /Not present before this change\./);
-  assert.match(html, /class="pair phone"/);
 });
 
 test('focusCrop: union of both sides, padded, at least minWidth, clamped, null when it is most of the frame', async () => {
@@ -191,11 +174,50 @@ test('focusCrop: union of both sides, padded, at least minWidth, clamped, null w
   assert.equal(focusCrop([[{ x: 0, y: 2000, w: 10, h: 10 }]], 1440, 900), null, 'boxes below the fold do not count');
 });
 
-test('page: two marks on one row get spread markers and number tabs', () => {
-  const frame = { src: 'data:image/png;base64,AA', width: 390, height: 844, marks: [{ n: 1, box: { x: 20, y: 300, w: 350, h: 40 } }, { n: 2, box: { x: 280, y: 305, w: 80, h: 30 } }] };
-  const html = buildPage({ changes: [{ title: 'Row', frames: [{ viewport: 'phone', width: 390, height: 844, before: null, after: frame }] }] });
-  const tops = [...html.matchAll(/class="mark" style="top:([\d.]+)%"/g)].map((m) => +m[1]);
+const F = (marks, w = 1000, h = 500) => ({ src: 'data:image/png;base64,AA', width: w, height: h, marks });
+
+test('page: gutter pins, outlines, off-frame pins, escaping, two columns', () => {
+  const html = buildPage({ title: 'T <script>', changes: [{ title: 'C', caption: 'why', notes: [{ n: 1, note: 'a' }, { n: 2, note: 'b' }],
+    frames: [{ viewport: 'desktop', width: 1000, height: 500, before: F([{ n: 1, box: null }]), after: F([{ n: 1, box: { x: 100, y: 50, w: 200, h: 20 } }, { n: 2, box: { x: 0, y: 900, w: 10, h: 10 } }]) }] }] });
+  assert.match(html, /T &lt;script&gt;/);
+  assert.match(html, /class="ol ol-after" data-c="0" data-n="1" style="left:10\.00%;top:10\.00%;width:20\.00%;height:4\.00%"/);
+  assert.match(html, /<button type="button" class="pin pin-after" data-c="0" data-n="1" data-side="after" aria-expanded="false" aria-label="After, marker 1" style="top:12\.00%">1<\/button>/);
+  assert.match(html, /class="pin pin-after off"[^>]*title="Marker 2 is below this frame"/);
+  assert.match(html, /\.pair\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+});
+
+test('page: notes are buttons tied to their pins, and the note data is embedded as JSON', () => {
+  const html = buildPage({ changes: [{ title: 'A</script><b>', caption: 'c', notes: [{ n: 1, note: 'first' }],
+    frames: [{ viewport: 'desktop', width: 1000, height: 500, before: F([]), after: F([{ n: 1, box: { x: 10, y: 10, w: 10, h: 10 } }]) }] }] });
+  assert.match(html, /<button type="button" class="note" data-note data-c="0" data-n="1"><span class="num">1<\/span><span class="txt">first<\/span><\/button>/);
+  const json = html.match(/<script type="application\/json" id="uid-notes">([\s\S]*?)<\/script>/)[1];
+  assert.ok(!json.includes('</script>'), 'a title cannot close the data script');
+  assert.deepEqual(JSON.parse(json), [{ title: 'A</script><b>', caption: 'c', notes: { 1: 'first' } }]);
+  assert.match(html, /bubble/);
+  assert.match(html, /e\.key === 'Escape'/);
+});
+
+test('page: desktop pairs span the card, phone pairs sit beside the notes rail', () => {
+  const html = buildPage({ changes: [{ title: 'L', notes: [{ n: 1, note: 'x' }], frames: [
+    { viewport: 'desktop', width: 1440, height: 900, crop: { x: 0, y: 0, w: 760, h: 300 }, before: F([], 1440, 900), after: F([], 1440, 900) },
+    { viewport: 'phone', width: 390, height: 844, before: null, after: F([], 390, 844) }] }] });
+  const sec = html.slice(html.indexOf('<section'));
+  assert.ok(sec.indexOf('pairwrap wide') < sec.indexOf('class="lower"'), 'desktop pair comes before the lower row');
+  assert.ok(sec.indexOf('class="lower"') < sec.indexOf('pairwrap phone') && sec.indexOf('pairwrap phone') < sec.indexOf('class="rail"'));
+  assert.match(sec, /zoomed to the change/);
+  assert.match(sec, /aspect-ratio:760\/300/);
+  assert.match(sec, /The element was not on the page before this change\./);
+});
+
+test('page: two marks on one row get pins at least 32 screen px apart', () => {
+  const html = buildPage({ changes: [{ title: 'Row', frames: [{ viewport: 'phone', width: 390, height: 844, before: null,
+    after: F([{ n: 1, box: { x: 20, y: 300, w: 350, h: 40 } }, { n: 2, box: { x: 280, y: 305, w: 80, h: 30 } }], 390, 844) }] }] });
+  const tops = [...html.matchAll(/class="pin pin-after"[^>]*style="top:([\d.]+)%"/g)].map((m) => +m[1]);
   assert.equal(tops.length, 2);
-  assert.ok(tops[1] - tops[0] >= 30 / (380 * 844 / 390) * 100 - 0.01, `markers spread: ${tops}`);
-  assert.equal((html.match(/class="tab"/g) || []).length, 2);
+  assert.ok(tops[1] - tops[0] >= 32 / (330 * 844 / 390) * 100 - 0.01, `pins spread: ${tops}`);
+});
+
+test('page: the bubble script places the bubble beside the frame and avoids the outlines', () => {
+  assert.match(BUBBLE_JS, /frame\.right \+ g/);
+  assert.match(BUBBLE_JS, /keep\.some\(function \(k\) \{ return hits\(r, k\); \}\)/);
 });

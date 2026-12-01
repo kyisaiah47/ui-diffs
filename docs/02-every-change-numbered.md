@@ -25,9 +25,11 @@ The page represents each mark with three elements on the frame:
 
 - The page places a numbered marker in a gutter to the left of the screenshot, at the element's height, with a short leader.
 - The page places an outline around the element.
-- The page places a small number tab on the outline's corner when two elements share a row or when a marker had to move.
+- The page colours the outline red in the before column and green in the after column.
 
-The page does not paint across the text under review. When two marks share a row, the page separates the markers by at least 30 screen pixels, and the tabs identify each outline. When a marked element falls outside the frame, the page places a faded marker at the top or bottom edge and identifies that position.
+The page does not paint across the text under review. When two marks share a row, the page separates the markers by at least 32 screen pixels. When a marked element falls outside the frame, the page places a faded marker at the top or bottom edge and identifies that position.
+
+Clicking a marker or its note in the list opens a bubble beside the frame. The bubble shows the note and the change's caption. The bubble never covers an outline of the same mark. The element has a glow in both columns. Esc or a click elsewhere closes the bubble. Hovering a marker highlights its note. Hovering a note highlights its marker.
 
 The page repeats the numbers in the notes under the change's caption. Each frame number has a note, and each note has a number.
 

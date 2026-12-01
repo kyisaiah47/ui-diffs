@@ -42,7 +42,7 @@ The script takes a first-screen screenshot of each side. The script can also tak
 
 ## Two columns, readable
 
-The page places before on the left and after on the right. The page shows phone frames at phone width. The page zooms desktop frames to the changed region, which includes every marked element on both sides with padding and is at least 760 CSS pixels wide. The page uses the same rectangle on both sides so the frames remain comparable. The reader can open the whole screen with one click.
+The page places before on the left and after on the right. The page shows phone frames at phone width. The page zooms desktop frames to the changed region, which includes every marked element on both sides with padding and is at least 760 CSS pixels wide. The page uses the same rectangle on both sides so the frames remain comparable. Desktop pairs span the full width of the change's card. Double-clicking a frame shows the whole screenshot at full size.
 
 ```js
 const crop = zoom && vp.width > 600
